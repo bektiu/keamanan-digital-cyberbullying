@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keamanan Digital & Etika: Stop Cyberbullying!</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #ef4444;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Slide Styles */
+        .slide-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            min-height: 450px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .content-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .content-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .content-list li::before {
+            content: "\f058";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border-left: 5px solid var(--accent);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Navigation Buttons */
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-prev { background: #e2e8f0; color: #475569; }
+        .btn-next { background: var(--primary); color: white; }
+        button:hover { opacity: 0.8; }
+        button:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        .progress-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .dot.active { background: var(--primary); transform: scale(1.2); }
+
+        /* LKPD Section */
+        .lkpd-section {
+            margin-top: 4rem;
+            background: #fff7ed;
+            border: 2px dashed #f97316;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .badge {
+            background: #f97316;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .nav-controls { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Keamanan Digital & Etika</h1>
+    <p>Stop Cyberbullying & Lindungi Privasimu!</p>
+</header>
+
+<div class="container">
+    <div class="slide-container active" id="slide1">
+        <h2>Slide 1: Apa itu Cyberbullying?</h2>
+        <ul class="content-list">
+            <li><strong>Definisi:</strong> Perundungan menggunakan teknologi digital (Media Sosial, Chat, Game Online).</li>
+            <li><strong>Karakteristik:</strong> Terjadi secara berulang dan bertujuan menakuti, membuat marah, atau mempermalukan korban.</li>
+            <li><strong>Dampak:</strong> Mempengaruhi kesehatan mental, reputasi digital, hingga trauma fisik.</li>
+        </ul>
+    </div>
+
+    <div class="slide-container" id="slide2">
+        <h2>Slide 2: Jenis-Jenis Cyberbullying</h2>
+        <ul class="content-list">
+            <li><strong>Harassment:</strong> Mengirim pesan kasar secara terus-menerus.</li>
+            <li><strong>Flaming:</strong> Provokasi atau memulai pertengkaran di forum online.</li>
+            <li><strong>Denigration:</strong> Menyebarkan rumor jahat untuk merusak nama baik.</li>
+            <li><strong>Exclusion:</strong> Mengeluarkan seseorang dari grup secara sengaja.</li>
+            <li><strong>Cyberstalking:</strong> Memantau aktivitas online secara obsesif.</li>
+        </ul>
+    </div>
+
+    <div class="slide-container" id="slide3">
+        <h2>Slide 3: Data Pribadi yang Wajib Dijaga</h2>
+        <div class="warning-box">
+            <i class="fas fa-shield-alt"></i> <strong>PENTING:</strong> Jangan pernah bagikan data ini kepada siapapun!
+        </div>
+        <ul class="content-list">
+            <li><strong>Identitas Utama:</strong> NIK, Nama Ibu Kandung, Tanggal Lahir.</li>
+            <li><strong>Kontak & Lokasi:</strong> Nomor HP pribadi, Alamat rumah, Lokasi real-time.</li>
+            <li><strong>Data Keamanan:</strong> Password, PIN, Kode OTP.</li>
+            <li><strong>Data Privasi Lain:</strong> Foto/Video pribadi, Riwayat kesehatan, Barcode tiket.</li>
+        </ul>
+    </div>
+
+    <div class="slide-container" id="slide4">
+        <h2>Slide 4: Cyberbullying vs Hukum (UU ITE)</h2>
+        <ul class="content-list">
+            <li><strong>Pasal 27 ayat 3:</strong> Melarang penghinaan dan pencemaran nama baik.</li>
+            <li><strong>Pasal 29:</strong> Melarang ancaman kekerasan atau menakut-nakuti secara pribadi.</li>
+            <li><strong>Sanksi:</strong> Penjara hingga 4 tahun dan denda hingga Rp750 Juta.</li>
+        </ul>
+        <div class="warning-box" style="background: #eef2ff; border-left-color: var(--primary);">
+            <strong>Catatan:</strong> Jejak digital sulit dihapus dan bisa menjadi bukti hukum yang sah.
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide5">
+        <h2>Slide 5: Studi Kasus</h2>
+        <p><strong>Kasus: "Doxing & Foto Editan"</strong></p>
+        <p style="margin: 10px 0;">Seorang pelaku menyebarkan alamat rumah dan foto korban yang diedit buruk ke grup sekolah karena dendam.</p>
+        <ul class="content-list">
+            <li><strong>Pelanggaran:</strong> Pencemaran nama baik dan pelanggaran privasi data.</li>
+            <li><strong>Solusi:</strong> Blokir pelaku, simpan bukti screenshot, dan lapor ke guru/pihak berwenang.</li>
+        </ul>
+    </div>
+
+    <div class="slide-container" id="slide6">
+        <h2>Slide 6: Tips Keamanan</h2>
+        <ul class="content-list">
+            <li><strong>Gunakan 2FA:</strong> Aktifkan verifikasi dua langkah.</li>
+            <li><strong>Saring Sebelum Sharing:</strong> Jangan unggah data sensitif di media sosial.</li>
+            <li><strong>Atur Privasi:</strong> Pastikan akun tidak bersifat publik untuk orang asing.</li>
+            <li><strong>Speak Up:</strong> Segera melapor jika melihat atau mengalami perundungan.</li>
+        </ul>
+    </div>
+
+    <div class="nav-controls">
+        <button class="btn-prev" id="prevBtn" onclick="changeSlide(-1)" disabled>Sebelumnya</button>
+        <div class="progress-dots" id="dots">
+            </div>
+        <button class="btn-next" id="nextBtn" onclick="changeSlide(1)">Berikutnya</button>
+    </div>
+
+    <div class="lkpd-section">
+        <span class="badge">Tugas Siswa</span>
+        <h2 style="border: none; margin-top: 10px;">Instruksi LKPD Informatika</h2>
+        <ol style="margin-left: 1.5rem; line-height: 2;">
+            <li><strong>Analisis:</strong> Diskusikan sanksi yang tepat bagi pelaku doxing (Slide 5) sesuai UU ITE.</li>
+            <li><strong>Audit Data:</strong> Periksa privasi akun medsosmu, pastikan No HP/Alamat tidak terlihat publik.</li>
+            <li><strong>Produk:</strong> Buat satu "Poster Digital" di Canva berisi ajakan melindungi data pribadi.</li>
+        </ol>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Materi Informatika - Keamanan Digital</p>
+</footer>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 6;
+
+    // Generate dots
+    const dotsContainer = document.getElementById('dots');
+    for (let i = 1; i <= totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === 1) dot.classList.add('active');
+        dot.id = `dot${i}`;
+        dotsContainer.appendChild(dot);
+    }
+
+    function changeSlide(direction) {
+        // Hide current slide
+        document.getElementById(`slide${currentSlide}`).classList.remove('active');
+        document.getElementById(`dot${currentSlide}`).classList.remove('active');
+
+        // Update index
+        currentSlide += direction;
+
+        // Show new slide
+        document.getElementById(`slide${currentSlide}`).classList.add('active');
+        document.getElementById(`dot${currentSlide}`).classList.add('active');
+
+        // Update buttons
+        document.getElementById('prevBtn').disabled = currentSlide === 1;
+        document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+    }
+</script>
+
+</body>
+</html>
